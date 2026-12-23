@@ -1,11 +1,11 @@
 {
-  "version": "0.1.1-beta.14",
-  "pub_date": "2026-12-23T11:56:24.005Z",
-  "notes": "Tresor v0.1.1-beta.14 · Experimentelle Beta. Nur künstliche Testdaten.",
+  "version": "0.1.1-beta.15",
+  "pub_date": "2026-12-23T16:17:21.208Z",
+  "notes": "Tresor v0.1.1-beta.15 · Experimentelle Beta. Nur künstliche Testdaten.\n\nDie neue Verwaltung prüft, ob alle Dateien der Liste vollständig lesbar sind. Der Einstieg führt durch Öffnen, Sicherung und Wiederherstellung. Die Bildvorschau bietet einen direkten Vergleich mit dem Original.",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdEFqYW9zcG01YlVvQjNDcEo3cnoxdEJ5ekVFSHluWStnNGFIVUFnb1Q0dE5kM2psYm5mNC9Lb1A1TkJVSlJCTThlQzNkdU0zREJjclNOV1RRM1d3czQrUlZCN1lubHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDI2OTgyCWZpbGU6VHJlc29yXzAuMS4xLWJldGEuMTRfeDY0LXNldHVwLmV4ZQpmK2kzM0J6NCs3ci9pNm1LK3ZwL1V0ZXVKRWlneTNoZGRrNzQ4bUFXbVVuU3pYZTlOR2FySEZNdUdUR2FzQzdoTkNmUStWYjh0dUtKWWRlNEluRTJDQT09Cg==",
-      "url": "https://github.com/rootkid-code/tresor-releases/releases/download/v0.1.1-beta.14/Tresor_0.1.1-beta.14_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdEFqYW9zcG01YlIvemRxcUVpdzU4SFMrZVBYVEVER01KNE9aY3ZPVjhOeWFoY1d1OEdJQTNNRnhhRDVOdlhWcTZtdGo5RXdoUUYxL1pDVTFObEhVaGNnVmh2TW96VXdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQyNjM4CWZpbGU6VHJlc29yXzAuMS4xLWJldGEuMTVfeDY0LXNldHVwLmV4ZQoxbExiZ0JtVWpPS0l6eHRnc3RwWmRldFliYW52OFNGVEdaaVdQR3lUSFVCbnluM2twYzdxZW1mL2daeGE1YkFhMGtkTTd6emI1Q2ptZWQycStTaGxEdz09Cg==",
+      "url": "https://github.com/rootkid-code/tresor-releases/releases/download/v0.1.1-beta.15/Tresor_0.1.1-beta.15_x64-setup.exe"
     }
   }
 }
