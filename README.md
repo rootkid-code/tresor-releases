@@ -42,8 +42,8 @@ Dieses Repository dient ausschließlich der **öffentlichen Bereitstellung exper
 | Produktstatus | **Experimentelle Beta / ausschließlich Tests** |
 | Aufbewahrung echter Daten | **Nicht vorgesehen – ausdrücklich nicht verwenden** |
 | Zielplattform | Windows Desktop |
-| Zuletzt nachweislich öffentlich veröffentlichte Beta (geprüft am 21.11.2026) | [`v0.1.1-beta.12`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.12) |
-| `v0.1.1-beta.13` | In den Entwicklungsunterlagen vorbereitet; **keine bestätigte öffentliche Veröffentlichung** |
+| Öffentliche Testversion vom 23.12.2026 | [`v0.1.1-beta.14`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14) |
+| Windows x64 | Updater-Signatur und SHA-256 geprüft. Kein Authenticode-Zertifikat und keine GitHub-Build-Attestierung. |
 | Stabile / produktionsreife Version | **Nicht verfügbar** |
 | Unabhängige Sicherheitsfreigabe | **Nicht nachgewiesen** |
 | Garantien für Datensicherheit oder Wiederherstellung | **Keine** |

@@ -42,8 +42,8 @@ This repository is the **public beta-distribution repository**. It holds experim
 | Product maturity | **Experimental beta / evaluation only** |
 | Real data storage | **Not intended; do not use** |
 | Platform focus | Windows desktop |
-| Most recent confirmed public beta (checked 21 November 2026) | [`v0.1.1-beta.12`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.12) |
-| `v0.1.1-beta.13` | Listed in private-source development notes; **not confirmed as a public release** |
+| Public test release on 23 December 2026 | [`v0.1.1-beta.14`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14) |
+| Windows x64 | Updater signature and SHA-256 verified. No Authenticode certificate or GitHub build attestation. |
 | Stable / production version | **Not available** |
 | Independent security approval | **Not established** |
 | Data protection, backup, or recovery guarantees | **None** |

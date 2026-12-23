@@ -19,10 +19,10 @@ Dieses **öffentliche Repository** ist die Distributions- und Dokumentationsflä
 
 ## Veröffentlichungsstatus
 
-Stand der Dokumentationskontrolle: **21. November 2026**.
+Stand vom **23. Dezember 2026**.
 
-- Zuletzt bestätigte öffentliche Beta: `v0.1.1-beta.12`.
-- `v0.1.1-beta.13` ist im privaten Quellprojekt vorbereitet, aber nicht als öffentliches Release bestätigt.
+- Die aktuelle öffentliche Testversion ist [`v0.1.1-beta.14`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14).
+- Für den lokalen Windows-Build wurden Updater-Signatur und SHA-256 geprüft. Authenticode und GitHub-Build-Attestierung fehlen.
 - Keine stabile Version und keine Sicherheits- oder Produktivfreigabe.
 
 ## Gestaltung
