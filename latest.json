@@ -1,11 +1,11 @@
 {
-  "version": "0.1.1-beta.12",
-  "notes": "# Tresor v0.1.1-beta.12\n\n## Release\n- Channel: beta\n- Previous version: 0.1.1-beta.11\n- Commit range: v0.1.1-beta.11..HEAD\n- Rollout guidance: Preview release for evaluation only; expect follow-up changes before stable rollout.\n\n## Summary\nWartungsrelease mit gezielten Korrekturen seit v0.1.1-beta.11.\n\n## Highlights\n- Cargo-deny now blocks unmaintained advisories at the direct workspace boundary without failing PRs on Tauri's transitive GTK3 notices.\n- The Rust CI workspace test step now has an explicit timeout so a stuck test cannot consume the full job window without a clear failure.\n- PR change detection now has the minimal pull-request read permission it needs, and the crypto architecture wording avoids a secret-scan false positive.\n- Release automation now keeps Cargo.lock workspace package entries synchronized during version bumps.\n- fix: complete release console checks cleanly\n- fix: stabilize diagnostic smoke preflight\n- fix: harden release preflight checks\n- chore(runner): add Windows service enablement script for self-hosted runner\n- fix(runner-routing): preserve JSON variable values via stdin\n\n## Breaking changes\nNone.\n\n## Migration hints\nNone.\n\n## Validation\n- Frontend CI will re-run `npm run lint`, `npm run test`, and `npm run build` on the release tag.\n- Rust CI will re-run `cargo check --workspace` and `npm run test:rust` on the release tag.\n- Draft release packaging remains automatic; public publishing is a separate manual review gate.\n\n## Commits\n- fix: complete release console checks cleanly (9ed0ad5)\n- fix: stabilize diagnostic smoke preflight (395a68a)\n- fix: harden release preflight checks (4f8fe71)\n- chore(runner): add Windows service enablement script for self-hosted runner (4b31e0f)\n- fix(runner-routing): preserve JSON variable values via stdin (ebc443b)",
-  "pub_date": "2026-05-06T23:22:49Z",
+  "version": "0.1.1-beta.14",
+  "pub_date": "2026-12-23T11:56:24.005Z",
+  "notes": "Tresor v0.1.1-beta.14 · Experimentelle Beta. Nur künstliche Testdaten.",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdEFqYW9zcG01YlpGTWtmTXk3VkFzZGZhc25TdVdRbVVpMlZCVnMvK0FFT1psSnU3bEN1bEU2R0Y2SEd3YzN4Uy96TjMrYW40L0VOUDE1bStwNTF2Tnd2R2dxaWs4eHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzc4MTAxODMyCWZpbGU6VHJlc29yXzAuMS4xLWJldGEuMTJfeDY0LXNldHVwLmV4ZQpjWm54djJ6cGhYbWNndlhQcGNpa0dodEx4eUp6Z1FKTzJSQVV0dlR6YStuaDNEVndiRmt4eCtReDExMFBYVFJtWjhZNmZTdlRhUjhwU0VTWmVpL01BUT09Cg==",
-      "url": "https://github.com/rootkid-code/tresor-releases/releases/download/v0.1.1-beta.12/Tresor_0.1.1-beta.12_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUdEFqYW9zcG01YlVvQjNDcEo3cnoxdEJ5ekVFSHluWStnNGFIVUFnb1Q0dE5kM2psYm5mNC9Lb1A1TkJVSlJCTThlQzNkdU0zREJjclNOV1RRM1d3czQrUlZCN1lubHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDI2OTgyCWZpbGU6VHJlc29yXzAuMS4xLWJldGEuMTRfeDY0LXNldHVwLmV4ZQpmK2kzM0J6NCs3ci9pNm1LK3ZwL1V0ZXVKRWlneTNoZGRrNzQ4bUFXbVVuU3pYZTlOR2FySEZNdUdUR2FzQzdoTkNmUStWYjh0dUtKWWRlNEluRTJDQT09Cg==",
+      "url": "https://github.com/rootkid-code/tresor-releases/releases/download/v0.1.1-beta.14/Tresor_0.1.1-beta.14_x64-setup.exe"
     }
   }
 }
