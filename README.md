@@ -1,22 +1,14 @@
 <div align="center">
 
-**Deutsch** · [**English**](docs/README.en.md)
+**Deutsch**　/　[English](docs/README.en.md)
 
 <img src="./assets/tresor-beta-hero.de.svg" alt="Tresor – experimentelle Beta. Nur zum Testen, nicht zur Aufbewahrung echter Daten. Eigene Konzeptgrafik, kein Screenshot." width="100%" />
 
-# TRESOR / BETA LAB
+# Tresor · Beta Lab
 
-**Experimentelles Windows-Desktopprojekt · Ausschließlich Testbetrieb · Keine Echtdaten**
-
-![Status: Experimentelle Beta](https://img.shields.io/badge/STATUS-EXPERIMENTELLE_BETA-276c78?style=flat-square&labelColor=132437)
-![Keine Produktionsversion](https://img.shields.io/badge/PRODUKTION-NICHT_FREIGEGEBEN-cb7546?style=flat-square&labelColor=132437)
-![Nur Testdaten](https://img.shields.io/badge/DATEN-NUR_TESTDATEN-636daa?style=flat-square&labelColor=132437)
-
-[Veröffentlichungen](https://github.com/rootkid-code/tresor-releases/releases) · [Testregeln](#verbindliche-testregeln) · [Entwicklungsstand](#entwicklungsstand) · [Offene Arbeiten](#bis-zu-einer-möglichen-stabilen-version)
+**Experimentelles Windows-Projekt für lokale Dateiabläufe · Nur künstliche Testdaten**
 
 </div>
-
----
 
 > [!CAUTION]
 > ### AUSSCHLIESSLICH TESTVERSION – KEINE ECHTEN DATEN SPEICHERN
@@ -29,126 +21,52 @@
 >
 > **Verschlüsselungsfunktionen, Installationsdateien, Prüfsummen oder Update-Funktionen ändern nichts an dieser Einschränkung.**
 
-## Über das Projekt
+## Was wird hier untersucht?
 
-**Tresor** ist ein experimentelles, auf Windows ausgerichtetes Desktopprojekt. Es untersucht technisch, wie sich lokale Tresor-, Verschlüsselungs- und Dateiabläufe mit **Tauri, Rust, React und TypeScript** umsetzen lassen.
+Lässt sich eine Datei nach dem Import wieder mit genau demselben Inhalt exportieren? Was passiert, wenn der Vorgang abbricht? Tresor ist mein Testprojekt für solche Fragen. Die Oberfläche entsteht mit React und TypeScript, die Desktop-Anwendung mit Tauri und Rust.
 
-Dieses Repository dient ausschließlich der **öffentlichen Bereitstellung experimenteller Beta-Testpakete** und gegebenenfalls ihrer Update-Dateien. Es ist **keine Empfehlung zur Installation für den produktiven Einsatz**.
+[Öffentliche Testpakete](https://github.com/rootkid-code/tresor-releases/releases)　·　[Projektleitfaden](docs/PROJECT_OVERVIEW.md)　·　[Dokumentierter Stand vom 23.12.2026](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14)
 
-## Entwicklungsstand
+## Ein Test mit einer Wegwerfdatei
 
-| Bereich | Aktueller Stand |
-| :-- | :-- |
-| Produktstatus | **Experimentelle Beta / ausschließlich Tests** |
-| Aufbewahrung echter Daten | **Nicht vorgesehen – ausdrücklich nicht verwenden** |
-| Zielplattform | Windows Desktop |
-| Öffentliche Testversion vom 23.12.2026 | [`v0.1.1-beta.14`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14) |
-| Windows x64 | Updater-Signatur und SHA-256 geprüft. Kein Authenticode-Zertifikat und keine GitHub-Build-Attestierung. |
-| Stabile / produktionsreife Version | **Nicht verfügbar** |
-| Unabhängige Sicherheitsfreigabe | **Nicht nachgewiesen** |
-| Garantien für Datensicherheit oder Wiederherstellung | **Keine** |
+![Testexport von demo.txt. Bei gleichem Inhalt das Ergebnis protokollieren, bei einer Abweichung den Test abbrechen.](assets/file-check.de.svg)
 
-Eine Versionsangabe im privaten Quellrepository ist nicht mit einer tatsächlich veröffentlichten Testversion gleichzusetzen. Verfügbare Dateien stehen ausschließlich unter [GitHub Releases](https://github.com/rootkid-code/tresor-releases/releases).
+1. Erzeuge in einer **isolierten Testumgebung** eine Datei namens `demo.txt` mit dem Text `TEST-042`. Bewahre das künstliche Original für den Vergleich auf.
+2. Importiere die Datei in einen leeren Testtresor. Sperre ihn, öffne ihn erneut und exportiere die Datei in einen anderen leeren Ordner.
+3. Vergleiche beide Dateien Byte für Byte. Bei einer Abweichung oder einem Fehler brich ab. Notiere Version, Testschritt und Beobachtung ohne private Pfade oder Protokolle.
+4. Entferne den Testtresor und alle Testdateien.
 
-## Verbindliche Testregeln
-
-<div align="center">
+**Was ein Treffer aussagt** — Bei diesem Versuch kam derselbe Dateiinhalt zurück. Über Vertraulichkeit, Ausfallsicherheit oder spätere Wiederherstellbarkeit sagt das Ergebnis nichts aus.
 
 <img src="./assets/tresor-test-workflow.de.svg" alt="Testablauf: Erst künstliche Testdaten vorbereiten, dann isoliert testen und anschließend Testdaten entfernen. Eigene schematische Illustration." width="100%" />
 
-</div>
+## Stand und Grenzen
 
-1. **Vorbereiten:** Ausschließlich künstliche und vollkommen unwichtige Beispieldateien erzeugen. Bei Bedarf einen separaten Testrechner oder eine isolierte Testumgebung nutzen.
-2. **Testen:** Experimentelle Funktionen ausprobieren, Fehler dokumentieren und Ausfall- oder Wiederherstellungsszenarien ausschließlich mit Testmaterial prüfen.
-3. **Bereinigen:** Test-Tresore und erzeugte Testdaten wieder entfernen. Nur Fehlerberichte und unkritische Testergebnisse aufbewahren.
+| Bereich | Was beim Testen zählt |
+| --- | --- |
+| **Windows x64** | Für [Beta 14](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14) sind die Prüfung der Updater-Signatur und von SHA-256 dokumentiert. Für diese Version fehlen Authenticode-Zertifikat und GitHub-Build-Attestierung. |
+| **Wiederherstellung** | Schreibabbrüche, beschädigte Dateien, Backups und Versionswechsel müssen weiter geprüft werden. Ein vollständig zurückgesetzter Tresor kann unbemerkt auf einem älteren Stand sein. |
+| **Systemumgebung** | Kein zugesicherter Schutz bei kompromittiertem Betriebssystem, Schadsoftware, Tastaturmitschnitten oder Bildschirmaufnahmen. |
+| **Freigabe** | Keine unabhängige Sicherheitsfreigabe, keine stabile Version und kein zugesagter Veröffentlichungstermin. |
 
-**Ausgeschlossen sind:** echte private oder geschäftliche Dateien, tägliche Datenspeicherung, produktive Backups und jedes Vertrauen darauf, dass die Beta Daten zuverlässig schützt oder bewahrt.
+<details>
+<summary><strong>Welche Prüfungen stehen noch aus?</strong></summary>
 
-> **Bildhinweis:** Die eingebundenen SVG-Grafiken sind eigens erstellte **Konzeptillustrationen**, keine tatsächlichen Screenshots und kein Nachweis geprüfter Funktionen.
+- Unabhängige Prüfung der Sicherheitsmechanismen, Systemgrenzen und Abhängigkeiten mit anschließender Fehlerbehebung und Nachprüfung.
+- Installation, Updates, Rückkehr zur vorherigen Version und Deinstallation auf unterschiedlichen Windows-Systemen.
+- Bedienbarkeit, Barrierefreiheit, Ressourcenverbrauch und verständliche Fehlermeldungen.
+- Dokumentierte Supportgrenzen, Meldewege und Kriterien für eine mögliche Freigabe.
 
-## Technische Experimentierbereiche
+</details>
 
-| Bereich | Was im Projekt erprobt wird | Bewertung |
-| :-- | :-- | :-- |
-| Tresor-Grundlagen | Test-Tresore, Entsperrablauf und kryptografische Bausteine | **Experimentell** |
-| Dateiabläufe | Import, Vorschau, Suche und bewusster Export | **Experimentell** |
-| Austausch und Wiederherstellung | Verschlüsselte Testpakete, Backup- und Restore-Abläufe | **Weitere Tests erforderlich** |
-| Desktop-Schutzmechanismen | Sitzungssperren und Grenzen zwischen Oberfläche und Host | **In Prüfung** |
-| Distribution | Windows-Installationspakete und Beta-Update-Infrastruktur | **Nur Testdistribution** |
+Hier stehen Dokumentation und Testpakete bereit. Der Anwendungscode bleibt privat. Beide Grafiken illustrieren Testabläufe und zeigen keine ausgeführten Tests.
 
-Diese Tabelle beschreibt **Entwicklungs- und Testgegenstände**. Sie bedeutet nicht, dass die Funktionen fehlerfrei, sicher oder für die Praxis geeignet sind.
-
-## Bis zu einer möglichen stabilen Version
-
-Vor einer denkbaren Produktionsfreigabe sind umfangreiche technische Arbeiten und nachvollziehbare Abnahmen nötig. **Keine der folgenden Kategorien gilt hiermit als abgeschlossen:**
-
-- **Unabhängige Sicherheitsprüfung:** Analyse von Kryptografie-Integration, Schlüsselverarbeitung, Systemgrenzen, Dateisystemzugriff, Abhängigkeiten und Desktop-Angriffsflächen; anschließend Fehlerbehebung und erneute Prüfung.
-- **Schutz gegen vollständige Rücksetzung:** Ein externer, monotoner Zustandsanker fehlt. Interne Integritätsprüfungen allein erkennen nicht zuverlässig das Zurücksetzen eines ganzen Tresors auf einen älteren, ehemals gültigen Zustand.
-- **Fehler- und Wiederherstellungstests:** Stromausfälle, Schreibabbrüche, beschädigte Dateien, Migrationen, Backups, Wiederherstellungen und unterschiedliche Versionsstände systematisch prüfen.
-- **Windows-Kompatibilität:** Tests auf realen Geräten, mit verschiedenen WebView2-Umgebungen sowie Verbesserungen bei Bedienbarkeit, Barrierefreiheit und Fehlermeldungen.
-- **Release-Sicherheit:** Nachweisbare Builds, Signatur- und Updateprüfung, Installation, Upgrade, Rückabwicklung und Deinstallation testen.
-- **Leistung und Benutzerführung:** Ressourcenverbrauch, Vorschauen, optionale Bildverarbeitung und verständliche Rückmeldungen bei Fehlern untersuchen.
-- **Dokumentation und Betrieb:** Bekannte Einschränkungen, unterstützte Umgebungen, Meldung von Sicherheitsproblemen, Supportgrenzen und klare Freigabekriterien definieren.
-
-**Es gibt keinen angekündigten Termin für eine stabile Veröffentlichung und keine Freigabe für den produktiven Einsatz.**
-
-## Veröffentlichung ist keine Sicherheitsfreigabe
-
-Beta-Testpakete können Prüfsummen, digitale Signaturen oder technische Release-Metadaten enthalten. Solche Mechanismen können bei der Überprüfung von Herkunft oder Unversehrtheit helfen, **ersetzen aber weder Sicherheitsprüfungen noch eine ausdrückliche Produktionsfreigabe**.
-
-Ein Git-Tag, ein erfolgreich ausgeführter Test, ein herunterladbares Installationsprogramm oder ein GitHub-Release bedeuten **nicht**, dass Tresor echte Daten sicher aufbewahren kann.
-
-[Veröffentlichte Beta-Testpakete ansehen](https://github.com/rootkid-code/tresor-releases/releases)
-
-## Sicherheitsgrenzen
-
-Das Projekt macht keine Zusage zum Schutz gegen kompromittierte Betriebssysteme, Malware mit erhöhten Rechten, Keylogger oder sämtliche Formen der Offenlegung über Arbeitsspeicher, Auslagerungsdateien und Bildschirmaufnahmen.
-
-**Unabhängig davon bleibt jede aktuelle Beta-Version für echte Datenspeicherung und Datensicherung ungeeignet.**
-
-[**Dokumentations- und Release-Leitfaden**](docs/PROJECT_OVERVIEW.md)
-
-## Projekt-Repositories
-
-| Repository | Zweck |
-| :-- | :-- |
-| [**tresor-releases**](https://github.com/rootkid-code/tresor-releases) | Öffentliches Repository für experimentelle Beta-Testpakete und Update-Dateien |
-| [**tresor**](https://github.com/rootkid-code/tresor) | Privates Entwicklungsrepository mit Quellcode und technischer Dokumentation; gegebenenfalls nur mit Berechtigung erreichbar |
+[Alle Beta-Pakete](https://github.com/rootkid-code/tresor-releases/releases) · [Hinweise zur Darstellung](docs/GITHUB_PRESENTATION.md) · **Keine Echtdaten verwenden.**
 
 ---
 
 <div align="center">
 
-### TRESOR IST EIN ENTWICKLUNGS- UND TESTPROJEKT
-
-**NUR TESTDATEIEN · KEINE ECHTEN DATEN · KEINE PRODUKTIONSVERSION**
-
-<sub>Alle Illustrationen wurden eigens für diese Dokumentation erstellt. Sie zeigen Konzepte und keine tatsächlich nachgewiesenen Produktansichten.</sub>
-
-**Deutsch** · [**English**](docs/README.en.md)
+**Deutsch**　/　[English](docs/README.en.md)
 
 </div>
-
----
-
-## Vorhandene Beta-Branding- und Erklärgrafiken
-
-Das öffentliche Test-Repository besitzt bereits seine **eigenen deutsch- und englischsprachigen Originalgrafiken**. Sie werden bewusst nicht durch Produktions- oder Trust-Badges ersetzt.
-
-| Originaldatei | Einordnung |
-|---|---|
-| [Beta-Hero (DE)](assets/tresor-beta-hero.de.svg) | Bereits im deutschen README verwendete Titelgrafik |
-| [Beta-Hero (EN)](assets/tresor-beta-hero.svg) | Englische Projektgrafik |
-| [Test-Workflow (DE)](assets/tresor-test-workflow.de.svg) | Erklärung des vorgesehenen Testablaufs |
-| [Test-Workflow (EN)](assets/tresor-test-workflow.svg) | Englische Test-Workflow-Grafik |
-
-<img src="assets/tresor-test-workflow.de.svg" width="100%" alt="Tresor – vorhandene deutschsprachige Ablaufgrafik für das ausschließlich experimentelle Beta-Testen" />
-
-**Wichtig:** Jede Grafik illustriert nur die Testumgebung. Die Hinweise **„nur Testdaten“**, **„keine echten Dokumente“** und **„keine Produktionsfreigabe“** bleiben verbindlich; keine technische Sicherheitsgarantie wird suggeriert.
-
----
-
-## Branding & Präsentationsstandard
-
-Die [Brand-/GitHub-Präsentationsrichtlinie](docs/GITHUB_PRESENTATION.md) verknüpft Originalmedien, Kommunikationsfluss, Qualitätsgrenzen und konkrete Review-Gates.
-

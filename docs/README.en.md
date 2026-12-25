@@ -1,22 +1,14 @@
 <div align="center">
 
-[**Deutsch**](../README.md) · **English**
+[Deutsch](../README.md)　/　**English**
 
 <img src="../assets/tresor-beta-hero.svg" alt="Tresor experimental beta — made for testing, not storing real data. Original concept artwork; not a product screenshot." width="100%" />
 
-# TRESOR / BETA LAB
+# Tresor · Beta Lab
 
-**Experimental Windows desktop software · Test environment only · No real data**
-
-![Status: experimental beta](https://img.shields.io/badge/STATUS-EXPERIMENTAL_BETA-276c78?style=flat-square&labelColor=132437)
-![Not production ready](https://img.shields.io/badge/PRODUCTION-NOT_READY-cb7546?style=flat-square&labelColor=132437)
-![Dummy data only](https://img.shields.io/badge/TEST_DATA-ONLY-636daa?style=flat-square&labelColor=132437)
-
-[Releases](https://github.com/rootkid-code/tresor-releases/releases) · [Test rules](#test-rules) · [Development status](#development-status) · [Open work](#before-a-stable-release)
+**Experimental Windows desktop project for local file handling · Synthetic data only**
 
 </div>
-
----
 
 > [!CAUTION]
 > ### STRICTLY FOR TESTING — DO NOT STORE REAL DATA
@@ -29,94 +21,52 @@
 >
 > **The presence of cryptography, installers, signed artifacts, checksum files, or an update mechanism does not make these builds safe for real-world use.**
 
-## About the project
+## What am I testing?
 
-Tresor is a **Windows-first desktop research and prototyping project** exploring offline file-vault functionality. The development project uses Tauri, Rust, React, and TypeScript.
+Can I export a file with exactly the same contents after importing it? What happens if the operation stops halfway through? Tresor is my test project for these questions. The interface uses React and TypeScript, with Tauri and Rust on the desktop.
 
-This repository is the **public beta-distribution repository**. It holds experimental builds and update-feed files where applicable; it is not an endorsement for production deployment.
+[Public test builds](https://github.com/rootkid-code/tresor-releases/releases)　·　[Project guide (DE)](PROJECT_OVERVIEW.md)　·　[Documented build from 23 December 2026](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14)
 
-## Development status
+## A test with a disposable file
 
-| Category | Status |
-| :-- | :-- |
-| Product maturity | **Experimental beta / evaluation only** |
-| Real data storage | **Not intended; do not use** |
-| Platform focus | Windows desktop |
-| Public test release on 23 December 2026 | [`v0.1.1-beta.14`](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14) |
-| Windows x64 | Updater signature and SHA-256 verified. No Authenticode certificate or GitHub build attestation. |
-| Stable / production version | **Not available** |
-| Independent security approval | **Not established** |
-| Data protection, backup, or recovery guarantees | **None** |
+![Test export of demo.txt. Record the result if the contents match. Stop if they differ.](../assets/file-check.en.svg)
 
-The version shown in a source changelog may differ from the latest published public artifact. Check the [releases page](https://github.com/rootkid-code/tresor-releases/releases) for actual availability.
+1. In an **isolated test environment**, create `demo.txt` containing `TEST-042`. Keep the synthetic original for comparison.
+2. Import it into an empty test vault. Lock the vault, reopen it and export the file to a separate empty folder.
+3. Compare the files byte for byte. Stop if they differ or an error occurs. Record the version, step and observation without private paths or raw logs.
+4. Remove the test vault and all test files.
 
-## Test rules
-
-<div align="center">
+**What a match tells you** — The same bytes came back in this particular test. That tells you nothing about confidentiality, resilience or future recovery.
 
 <img src="../assets/tresor-test-workflow.svg" alt="Three-step test workflow: prepare synthetic data, test in isolation, discard test outputs. Original conceptual illustration." width="100%" />
 
-</div>
+## Status and limitations
 
-1. **Prepare:** Generate fake, non-sensitive, disposable sample files. Use a separate test machine or isolated test environment where appropriate.
-2. **Evaluate:** Exercise experimental features, document defects, and test failure/recovery scenarios using dummy files.
-3. **Clean up:** Discard disposable vaults and test outputs. Retain only bug reports and non-sensitive findings.
+| Area | What to keep in mind |
+| --- | --- |
+| **Windows x64** | [Beta 14](https://github.com/rootkid-code/tresor-releases/releases/tag/v0.1.1-beta.14) documents updater signature and SHA-256 checks. This build lacks Authenticode certification and GitHub build attestation. |
+| **Recovery** | Interrupted writes, damaged files, backups and migrations require further testing. A complete rollback to an older vault state may go undetected. |
+| **Environment** | No assurance against compromised operating systems, malware, keyloggers or screen capture. |
+| **Release** | No independent security clearance, stable version or promised release date. |
 
-**Never:** import an actual personal or business file, use Tresor as a backup, treat it as everyday encrypted storage, or rely on its output.
+<details>
+<summary><strong>What still needs to be checked?</strong></summary>
 
-> The graphics in this repository are **custom vector concept illustrations, not real app screenshots or evidence of tested product capabilities**.
+- Independent review of security mechanisms, system boundaries and dependencies, followed by fixes and retesting.
+- Installation, upgrades, rollback and removal across Windows environments.
+- Usability, accessibility, resource use and clear error messages.
+- Documented support boundaries, reporting channels and acceptance criteria.
 
-## Prototype areas under evaluation
+</details>
 
-| Area | Development focus | Readiness |
-| :-- | :-- | :-- |
-| Vault foundation | Test-vault creation, unlock flow, encryption primitives | **Experimental** |
-| File handling | Import, preview, indexing/search, deliberate export | **Experimental** |
-| Recovery | Test backups, restore workflows, encrypted share packages | **Additional testing required** |
-| Desktop controls | Session locking and native-host boundaries | **Under review** |
-| Packaging | Windows installer builds and beta update artifacts | **Test distribution only** |
+This repository hosts documentation and test builds. The application source remains private. The diagrams illustrate test scenarios and do not report actual test results.
 
-This is a description of the project's experimental scope, **not a claim that these features are secure or production-tested**.
-
-## Before a stable release
-
-A meaningful stable release would require further work and formal acceptance criteria. The following items are **not considered closed**:
-
-- **Security:** Independent assessment and remediation of cryptographic integration, application boundaries, key handling, local filesystem attacks, dependencies, and desktop surface.
-- **Rollback detection:** External monotonic state protection is not yet implemented; internal consistency checks do not prevent reverting a whole vault to an earlier valid state.
-- **Resilience:** Broader power-failure, interrupted-write, corruption, migration, backup/restore, and compatibility testing.
-- **Windows support:** Real-device tests, WebView2 environments, usability, accessibility, and failure-state handling.
-- **Release chain:** Reproducibility evidence, signing verification, updater trust, installation/upgrade/uninstall and rollback tests.
-- **Operational readiness:** Documented known issues, supported environment, security reporting, support boundaries, and a separately approved release process.
-
-**There is no announced production-readiness date and no stable release available.**
-
-## Release integrity is not product safety
-
-Beta artifacts may come with checksums, signing, and release metadata. These can assist with validating artifact integrity or provenance, but **cannot substitute for independent testing, an audit, or production approval**. Public releases and GitHub drafts are different; a source tag does not automatically mean a public download exists.
-
-[View published test releases](https://github.com/rootkid-code/tresor-releases/releases)
-
-## Scope and limitations
-
-Tresor does not claim protection against a compromised operating system, privileged malware, keyloggers, or all possible exposure via memory, paging, or screen capture. Its beta status alone also makes it **unsuitable for any real-world storage or recovery dependency**.
-
-## Project links
-
-- [**Public beta distribution**](https://github.com/rootkid-code/tresor-releases)
-- [**Published beta releases**](https://github.com/rootkid-code/tresor-releases/releases)
-- [**Development repository**](https://github.com/rootkid-code/tresor) — private; access may be required
+[All beta packages](https://github.com/rootkid-code/tresor-releases/releases) · [Presentation notes (DE)](GITHUB_PRESENTATION.md) · **Never use real data.**
 
 ---
 
 <div align="center">
 
-**TRESOR IS A DEVELOPMENT EXPERIMENT.**
-
-**TEST FILES ONLY · NOT FOR REAL DATA · NOT PRODUCTION-READY**
-
-<sub>All illustrations are original diagrams and mockups for documentation, not screenshots or evidence of release readiness.</sub>
-
-[Deutsch](../README.md) · **English**
+[Deutsch](../README.md)　/　**English**
 
 </div>

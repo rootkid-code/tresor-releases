@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" width="960" height="284" font-family="Arial, sans-serif">
+<title>TRESOR   /   BETA · Same content?</title>
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#28394e"/></pattern></defs>
+<rect width="960" height="284" rx="22" fill="#0b1425"/><rect width="960" height="284" rx="22" fill="url(#dots)"/>
+<text x="34" y="39" text-anchor="start" font-size="17" font-weight="bold" fill="#88d8ff">TRESOR   /   BETA</text><text x="926" y="39" text-anchor="end" font-size="16" font-weight="bold" fill="#b5c5da">EXAMPLE   /   01</text>
+<path d="M34 57H926" stroke="#304058"/>
+<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#88d8ff" d="M260 166H321m-10 -8 10 8 -10 8M554 166H590Q605 166 605 151V126Q605 110 621 110H675m-10 -8 10 8 -10 8"/>
+<path stroke="#ffa68c" d="M605 166V207Q605 223 621 223H675m-10 -8 10 8 -10 8"/>
+</g>
+<rect x="34" y="115" width="226" height="102" rx="16" stroke="#475e78" stroke-width="2" fill="#152339"/><text x="147" y="159" text-anchor="middle" font-size="26" font-weight="bold" fill="#f6f9ff">Test export</text><text x="147" y="190" text-anchor="middle" font-size="19" font-weight="bold" fill="#c7d7e5">demo.txt</text>
+<rect x="327" y="115" width="227" height="102" rx="16" stroke="#88d8ff" stroke-width="2" fill="#152339"/><path d="M440 129l12 12-12 12-12-12Z" fill="#88d8ff"/><text x="440" y="188" text-anchor="middle" font-size="23" font-weight="bold" fill="#f6f9ff">Same content?</text>
+<text x="640" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#88d8ff">YES</text><text x="640" y="248" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffa68c">NO</text>
+<rect x="681" y="76" width="245" height="68" rx="16" stroke="#88d8ff" stroke-width="2" fill="#152339"/><text x="803" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#88d8ff">Record result</text>
+<rect x="681" y="189" width="245" height="68" rx="16" stroke="#ffa68c" stroke-width="2" fill="#152339"/><text x="803" y="231" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffa68c">Stop the test</text>
+</svg>
